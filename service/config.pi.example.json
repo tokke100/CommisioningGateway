@@ -1,0 +1,22 @@
+{
+  "platform": "pi",
+  "eth": "eth0",
+  "wlan": "wlan0",
+  "baseAddr": "169.254.250.1/16",
+  "http": { "host": "10.42.0.1", "port": 80 },
+  "proxyHost": "10.42.0.1",
+  "proxyPorts": [[8080, 80], [8443, 443]],
+  "detectOtherServers": true,
+  "ssid": "COMGW",
+  "wifiSecurity": "WPA2/WPA3",
+  "dataDir": "/var/lib/commgw",
+  "defaults": {
+    "mask": "255.255.255.0",
+    "gw": "",
+    "poolStart": "192.168.1.10",
+    "poolEnd": "192.168.1.99",
+    "autoReply": false,
+    "proxyMinutes": 15,
+    "lang": "en"
+  }
+}

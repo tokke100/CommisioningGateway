@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#1F2933">
+  <title>Commissioning Gateway</title>
+  <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/theme.js"></script>
+</head>
+<body>
+
+<header class="bar">
+  <div class="title">
+    <h1>Commissioning Gateway</h1>
+    <span id="modeTag" class="mode">prototype · mock</span>
+  </div>
+  <span id="linkChip" class="chip" data-i18n-title="chip.title" title="eth0: cable to the device">eth0</span>
+</header>
+
+<div id="banners" class="banners" aria-live="polite"></div>
+
+<main id="main">
+  <!-- 1. Device on the cable -->
+  <section id="tab-device" class="tab" data-tab="device">
+    <div id="devView"></div>
+    <div id="simPlug" class="card sim" hidden>
+      <span class="hint" data-i18n="sim.title">Simulation (prototype only)</span>
+      <button type="button" data-sim="plugNew" data-i18n="sim.plugNew">Connect new device</button>
+      <button type="button" data-sim="plugExisting" data-i18n="sim.plugExisting">Connect device with IP</button>
+      <button type="button" data-sim="unplug" data-i18n="sim.unplug">Unplug cable</button>
+    </div>
+  </section>
+
+  <!-- 2. History -->
+  <section id="tab-hist" class="tab" data-tab="hist" hidden>
+    <div class="row between">
+      <div>
+        <h2 data-i18n="hist.title">History</h2>
+        <div class="hint" data-i18n="hist.hint">Devices of this session: your commissioning list.</div>
+      </div>
+      <button type="button" id="btnHistCsv" class="small">CSV</button>
+    </div>
+    <div id="histList" class="list"></div>
+  </section>
+
+  <!-- 3. Log -->
+  <section id="tab-log" class="tab" data-tab="log" hidden>
+    <div class="row between">
+      <h2 data-i18n="log.title">Log</h2>
+      <div class="row">
+        <button type="button" id="btnCsv" class="small">CSV</button>
+        <button type="button" id="btnClearLog" class="ghost small" data-i18n="log.clear">Clear</button>
+      </div>
+    </div>
+    <div id="logList" class="loglist"></div>
+  </section>
+
+  <!-- 4. System -->
+  <section id="tab-sys" class="tab" data-tab="sys" hidden>
+    <h2 data-i18n="sys.security">Security</h2>
+    <div id="secList" class="checks"></div>
+
+    <h2 data-i18n="sys.defaults">Assignment defaults</h2>
+    <form id="setForm" class="card form">
+      <label><span data-i18n="f.mask">Subnet mask</span> <input name="mask" inputmode="decimal" autocomplete="off"></label>
+      <label><span data-i18n="f.gw">Gateway</span> <input name="gw" inputmode="decimal" autocomplete="off" data-i18n-placeholder="f.gwPh" placeholder="empty = none"></label>
+      <div class="pair">
+        <label><span data-i18n="f.poolFrom">Range from</span> <input name="poolStart" inputmode="decimal" autocomplete="off"></label>
+        <label><span data-i18n="f.poolTo">to</span> <input name="poolEnd" inputmode="decimal" autocomplete="off"></label>
+      </div>
+      <label><span data-i18n="f.proxyMin">Web page port forward (minutes)</span> <input name="proxyMinutes" inputmode="numeric" autocomplete="off"></label>
+      <div class="msgs" id="setMsgs"></div>
+      <button type="submit" class="primary" data-i18n="f.save">Save</button>
+    </form>
+
+    <h2 data-i18n="sys.reservations">Reservations (MAC → IP)</h2>
+    <div class="card form">
+      <label class="switch"><input type="checkbox" id="autoReply"> <span data-i18n="sys.autoReply">Reply automatically to reserved MACs</span></label>
+      <p class="hint" data-i18n-html="sys.resHint">Paste one <code>MAC;IP;name</code> per line (e.g. from the IP list). Without automatic reply a reservation only pre-fills the form.</p>
+      <textarea id="resText" rows="4" spellcheck="false" autocomplete="off"></textarea>
+      <div class="msgs" id="resMsgs"></div>
+      <button type="button" id="btnRes" class="primary" data-i18n="sys.resSave">Save reservations</button>
+    </div>
+
+    <h2 data-i18n="sys.theme">Theme</h2>
+    <fieldset class="seg" data-i18n-aria="sys.theme" aria-label="Theme">
+      <legend data-i18n="sys.theme">Theme</legend>
+      <label><input type="radio" name="theme" value="system"><span data-i18n="theme.system">System</span></label>
+      <label><input type="radio" name="theme" value="light"><span data-i18n="theme.light">Light</span></label>
+      <label><input type="radio" name="theme" value="dark"><span data-i18n="theme.dark">Dark</span></label>
+    </fieldset>
+
+    <h2 data-i18n="sys.langTitle">Taal / Language</h2>
+    <fieldset class="seg" data-i18n-aria="sys.langTitle" aria-label="Taal / Language">
+      <legend data-i18n="sys.langTitle">Taal / Language</legend>
+      <label><input type="radio" name="lang" value="en"><span>English</span></label>
+      <label><input type="radio" name="lang" value="nl"><span>Nederlands</span></label>
+    </fieldset>
+
+    <div id="simBox">
+      <h2 data-i18n="sys.simTitle">Simulation (prototype only)</h2>
+      <div class="card sim">
+        <button type="button" data-sim="network" data-i18n="sim.network">Connect the Pi to a network (on/off)</button>
+      </div>
+    </div>
+    <p class="hint" id="verInfo"></p>
+  </section>
+</main>
+
+<nav class="tabs" data-i18n-aria="tab.aria" aria-label="Tabs">
+  <button type="button" data-go="device" class="on"><span class="ic" aria-hidden="true">⇄</span><span data-i18n="tab.device">Device</span></button>
+  <button type="button" data-go="hist"><span class="ic" aria-hidden="true">☰</span><span data-i18n="tab.hist">History</span><b id="cntHist" class="cnt" hidden></b></button>
+  <button type="button" data-go="log"><span class="ic" aria-hidden="true">≡</span><span data-i18n="tab.log">Log</span></button>
+  <button type="button" data-go="sys"><span class="ic" aria-hidden="true">⚙</span><span data-i18n="tab.sys">System</span></button>
+</nav>
+
+<div id="sheetBack" class="sheet-back" hidden></div>
+<div id="sheet" class="sheet" role="dialog" aria-modal="true" aria-labelledby="sheetTitle" hidden>
+  <div class="grip" aria-hidden="true"></div>
+  <h2 id="sheetTitle"></h2>
+  <div id="sheetBody"></div>
+</div>
+
+<div id="toast" class="toast" role="status" hidden></div>
+
+<script src="js/i18n.js"></script>
+<script src="js/gw-core.js"></script>
+<script src="js/api.js"></script>
+<script src="js/mock-api.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>

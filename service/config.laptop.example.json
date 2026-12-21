@@ -1,0 +1,17 @@
+{
+  "platform": "laptop",
+  "eth": "Ethernet",
+  "http": { "host": "127.0.0.1", "port": 8090 },
+  "proxyHost": "127.0.0.1",
+  "proxyPorts": [[8080, 80], [8443, 443]],
+  "dataDir": "data",
+  "defaults": {
+    "mask": "255.255.255.0",
+    "gw": "",
+    "poolStart": "192.168.1.10",
+    "poolEnd": "192.168.1.99",
+    "autoReply": false,
+    "proxyMinutes": 15,
+    "lang": "en"
+  }
+}
